@@ -1,0 +1,172 @@
+/* Inherits catalog-layout styles from CollectionPage.css via shared classes */
+
+.catalog-header {
+  padding: var(--space-md) var(--space-xl);
+  border-bottom: 1px solid var(--color-primary);
+}
+
+.essentials-title {
+  letter-spacing: -0.03em;
+}
+
+/* ── Essentials Grid ── */
+.essentials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-bottom: 1px solid var(--color-primary);
+}
+
+.essential-card {
+  border-right: 1px solid var(--color-primary);
+  border-bottom: 1px solid var(--color-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.essential-card:nth-child(2n) {
+  border-right: none;
+}
+
+.essential-card__img-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-container);
+  aspect-ratio: 1/1;
+}
+
+.essential-card__img-wrap a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.essential-card__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(10%);
+  transition: transform 0.5s ease, filter 0.3s;
+}
+
+.essential-card:hover .essential-card__img-wrap img {
+  transform: scale(1.04);
+  filter: grayscale(0%);
+}
+
+.essential-card__placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-surface-high);
+}
+
+.essential-card__tag {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 2;
+}
+
+.essential-card__body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  flex: 1;
+  justify-content: space-between;
+}
+
+.essential-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.essential-card__name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--color-primary);
+  transition: opacity 0.12s;
+}
+
+.essential-card__name:hover {
+  opacity: 0.65;
+}
+
+.essential-card__subtitle {
+  color: var(--color-on-surface-variant);
+  font-size: 12px;
+}
+
+.essential-card__price {
+  display: block;
+  margin-top: 4px;
+}
+
+/* ── Feature Block ── */
+.essentials-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--color-primary);
+  min-height: 500px;
+}
+
+.essentials-feature__text {
+  padding: var(--space-section) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--color-primary);
+}
+
+.essentials-feature__title {
+  text-transform: uppercase;
+}
+
+.essentials-feature__img-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-container);
+}
+
+.essentials-feature__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(40%);
+}
+
+.essentials-feature__coords {
+  position: absolute;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  color: var(--color-surface-low);
+  letter-spacing: 0.08em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .essentials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .essential-card {
+    border-right: none;
+  }
+
+  .essentials-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .essentials-feature__text {
+    border-right: none;
+    border-bottom: 1px solid var(--color-primary);
+    padding: var(--space-2xl) var(--space-lg);
+  }
+
+  .essentials-feature__img-wrap {
+    min-height: 300px;
+  }
+}

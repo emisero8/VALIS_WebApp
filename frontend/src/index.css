@@ -1,0 +1,498 @@
+/* ═══════════════════════════════════════════════════
+   VALIS — Design System
+   Tactical Earth | Architectural Gear
+   ═══════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ── Tokens ── */
+:root {
+  /* ── Tactical Earth Palette ── */
+  /* Primary: Tactical Green */
+  --color-primary: #678832;
+  --color-on-primary: #ffffff;
+  --color-primary-dark: #466511;       /* deeper shade for hover states */
+  --color-primary-container: #5e7e2a;
+  --color-on-primary-container: #faffe9;
+
+  /* Accent: Lime Green */
+  --color-accent: #A9BD00;
+  --color-accent-dim: #bdd125;
+
+  /* Surface: Warm Cream */
+  --color-background: #FDF4DE;
+  --color-on-background: #2C4300;
+  --color-surface: #FDF4DE;
+  --color-surface-low: #fcf3dd;
+  --color-surface-container: #f6edd7;
+  --color-surface-high: #E9E3D3;
+  --color-surface-dim: #e2d9c4;
+
+  /* On-Surface: Deep Forest Green */
+  --color-on-surface: #2C4300;
+  --color-on-surface-variant: #44483b;
+
+  /* Borders & Outlines */
+  --color-outline: #678832;
+  --color-outline-variant: #678832;
+  --color-outline-subtle: rgba(103, 136, 50, 0.15);
+
+  /* Secondary & Utility */
+  --color-secondary: #596400;
+  --color-inverse-surface: #343022;
+  --color-inverse-on-surface: #f9f0da;
+  --color-error: #ba1a1a;
+
+  /* Typography */
+  --font-display: 'Hanken Grotesk', sans-serif;
+  --font-body: 'Hanken Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --space-unit: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 80px;
+  --space-section: 120px;
+
+  /* Layout */
+  --container-margin: 24px;
+  --sidebar-width: 220px;
+
+  /* Border Radius */
+  --radius-sm: 0.125rem;
+  --radius-default: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* ── Typography Utilities ── */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-body {
+  font-family: var(--font-body);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.text-display {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.text-headline-lg {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.text-headline-md {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.text-body-md {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.text-body-sm {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.text-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.text-price {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.text-price-lg {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: var(--radius-default);
+  border: 2px solid var(--color-primary);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--color-surface-container);
+}
+
+.btn-ghost {
+  border: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  color: var(--color-primary);
+  background: transparent;
+}
+
+.btn-sm {
+  padding: 10px 20px;
+  font-size: 11px;
+}
+
+.btn-lg {
+  padding: 18px 40px;
+  font-size: 14px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ── Tags / Chips ── */
+.tag {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-on-background);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: var(--radius-default);
+}
+
+.tag-outline {
+  background: rgba(103, 136, 50, 0.10);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.tag-status {
+  background: var(--color-accent);
+  color: var(--color-on-background);
+}
+
+/* ── Cards ── */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline-subtle);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.15s ease;
+}
+
+.product-card:hover {
+  border-color: rgba(103, 136, 50, 0.35);
+}
+
+.product-card__image-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-high);
+  aspect-ratio: 4/3;
+}
+
+.product-card__image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: grayscale(5%);
+}
+
+.product-card:hover .product-card__image-wrap img {
+  transform: scale(1.04);
+}
+
+.product-card__body {
+  padding: var(--space-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ── Dividers ── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--color-primary);
+  margin: 0;
+}
+
+.divider-light {
+  border-top: 1px solid var(--color-outline-subtle);
+}
+
+/* ── Spec Table ── */
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-outline-variant);
+  gap: 16px;
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-key {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+  flex-shrink: 0;
+}
+
+.spec-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+/* ── Layout Utilities ── */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.section-gap {
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+}
+
+@media (max-width: 768px) {
+  .section-gap {
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+  }
+}
+
+/* ── Quantity Control ── */
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-primary);
+}
+
+.qty-control button {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  transition: background 0.12s;
+}
+
+.qty-control button:hover {
+  background: var(--color-surface-high);
+}
+
+.qty-control span {
+  width: 44px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  border-left: 1px solid var(--color-primary);
+  border-right: 1px solid var(--color-primary);
+  padding: 8px 0;
+}
+
+/* ── Input Fields ── */
+.input-field {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-on-background);
+  padding: 8px 0;
+  width: 100%;
+  outline: none;
+  border-radius: 0;
+  transition: border-bottom-width 0.15s;
+}
+
+.input-field:focus {
+  border-bottom-width: 2px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-low);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-dim);
+}
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.35s ease forwards;
+}
+
+/* ── Color Swatches ── */
+.color-swatch {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-outline-subtle);
+  cursor: pointer;
+  transition: outline-offset 0.1s;
+  border-radius: var(--radius-default);
+}
+
+.color-swatch.active,
+.color-swatch:hover {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Accent Highlights ── */
+.accent-bar {
+  display: inline-block;
+  width: 3px;
+  background: var(--color-accent);
+  border-radius: var(--radius-full);
+}

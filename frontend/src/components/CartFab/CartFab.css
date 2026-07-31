@@ -1,0 +1,100 @@
+/* ── Cart FAB (Floating Action Button) ── */
+
+.cart-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 900;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    0 4px 12px rgba(70, 101, 17, 0.35),
+    0 2px 4px rgba(70, 101, 17, 0.2);
+
+  transition:
+    background 0.18s ease,
+    transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.18s ease;
+
+  /* Entry animation */
+  animation: fab-pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.cart-fab:hover {
+  background: var(--color-primary-dark);
+  transform: scale(1.08);
+  box-shadow:
+    0 6px 20px rgba(70, 101, 17, 0.45),
+    0 2px 6px rgba(70, 101, 17, 0.25);
+}
+
+.cart-fab:active {
+  transform: scale(0.95);
+}
+
+/* Badge */
+.cart-fab__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+
+  background: var(--color-accent);
+  color: var(--color-on-background);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  letter-spacing: 0;
+
+  border: 2px solid var(--color-background);
+
+  /* Pop animation when count changes */
+  animation: badge-pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Animations ── */
+@keyframes fab-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes badge-pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+/* Responsive: slightly smaller on mobile */
+@media (max-width: 480px) {
+  .cart-fab {
+    bottom: 20px;
+    right: 16px;
+    width: 50px;
+    height: 50px;
+  }
+}

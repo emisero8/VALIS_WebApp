@@ -1,0 +1,116 @@
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Image ── */
+.product-card__image-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-high);
+  aspect-ratio: 4/3;
+  display: block;
+}
+
+.product-card__image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: grayscale(8%);
+}
+
+.product-card:hover .product-card__image-wrap img {
+  transform: scale(1.04);
+}
+
+.product-card__placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-surface-container);
+}
+
+.product-card__tag {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 2;
+}
+
+/* ── Body ── */
+.product-card__body {
+  padding: var(--space-md) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.product-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.product-card__name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  transition: opacity 0.12s;
+}
+
+.product-card__name:hover {
+  opacity: 0.7;
+}
+
+.product-card__subtitle {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+  line-height: 1.4;
+}
+
+.product-card__price {
+  display: block;
+  color: var(--color-primary);
+  margin-top: 4px;
+}
+
+.product-card__btn {
+  margin-top: 4px;
+}
+
+/* ── Specs (featured layout) ── */
+.product-card__specs {
+  border-top: 1px solid var(--color-outline-variant);
+  border-bottom: 1px solid var(--color-outline-variant);
+  padding: var(--space-xs) 0;
+}
+
+/* ── Featured layout ── */
+.product-card--featured .product-card__image-wrap {
+  aspect-ratio: 1/1;
+}
+
+/* ── List layout ── */
+.product-card--list {
+  flex-direction: row;
+  gap: var(--space-md);
+  align-items: flex-start;
+  border-bottom: 1px solid var(--color-outline-variant);
+  padding-bottom: var(--space-md);
+}
+
+.product-card--list .product-card__image-wrap {
+  width: 120px;
+  flex-shrink: 0;
+  aspect-ratio: 1/1;
+}
+
+.product-card--list .product-card__body {
+  flex: 1;
+  padding: 0;
+}
