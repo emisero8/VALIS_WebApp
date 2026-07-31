@@ -3,7 +3,7 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 import { Briefcase, Backpack, ShoppingBag, Package, User, Headphones, Phone } from 'lucide-react';
 import { productsApi } from '../../api/productsApi';
 import type { Product } from '../../types';
-import ProductCard from '../../components/ProductCard/ProductCard';
+
 import './CollectionPage.css';
 
 const NAV_ITEMS = [

@@ -1,4 +1,5 @@
-import { useEffect, useState, useRef, DragEvent, ChangeEvent } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import type { DragEvent, ChangeEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   getAdminProduct, createProduct, updateProduct,
@@ -47,8 +48,6 @@ export default function AdminProductForm() {
   const [tag, setTag] = useState('');
   const [categoryId, setCategoryId] = useState<number | ''>('');
   const [active, setActive] = useState(true);
-  const [imageUrl, setImageUrl] = useState('');
-  const [imageUrl2, setImageUrl2] = useState('');
   const [images, setImages] = useState<{ id?: number, url: string }[]>([]);
   const [variants, setVariants] = useState<Variant[]>([]);
   const [uploadingImg, setUploadingImg] = useState(false);
