@@ -300,7 +300,7 @@
 
   .product-detail__img-wrap img {
     object-fit: contain;
-    background: var(--color-surface-high);
+    background: #ffffff;
   }
 
   /* Thumbnail strip: hidden on mobile to reduce scroll */
