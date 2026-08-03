@@ -194,8 +194,16 @@ button {
   padding: 14px 28px;
   border-radius: var(--radius-default);
   border: 2px solid var(--color-primary);
-  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.2s ease;
   white-space: nowrap;
+  min-width: 0;
+  display: inline-flex;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.btn:hover {
+  transform: scale(1.05);
 }
 
 .btn:active {
