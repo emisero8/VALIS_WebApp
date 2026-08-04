@@ -84,7 +84,7 @@ export default function AdminStock() {
               (p.variants || []).map(v => {
                 const imgUrl = v.image?.url || p.images?.[0]?.url || '';
                 return (
-                  <tr key={`${p.id}-${v.id}`}>
+                  <tr key={`${p.id}-${v.id}`} className="adm-stock-row">
                     <td>
                       {imgUrl ? (
                         <img src={imgUrl} alt={p.name} className="adm-table__img" style={{ width: 40, height: 40 }} />
@@ -92,28 +92,35 @@ export default function AdminStock() {
                         <div className="adm-table__img-placeholder" style={{ width: 40, height: 40, fontSize: 12 }}>-</div>
                       )}
                     </td>
-                    <td><div className="adm-table__name">{p.name}</div></td>
-                    <td><div className="adm-badge">{p.sku}</div></td>
-                    <td>
+                    <td className="adm-td-stock-name">
+                      <div className="adm-table__name">{p.name}</div>
+                      {/* En mobile: mostrar color debajo del nombre */}
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 3 }}>
+                        <div style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: v.colorHex || '#ccc', border: '1px solid var(--adm-border)', flexShrink: 0 }} />
+                        <span style={{ fontSize: 12, color: 'var(--adm-text-muted)' }}>{v.colorName}</span>
+                      </div>
+                    </td>
+                    <td className="adm-td-stock-sku"><div className="adm-badge">{p.sku}</div></td>
+                    <td className="adm-td-stock-color">
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         <div style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: v.colorHex || '#ccc', border: '1px solid var(--adm-border)' }} title={v.colorHex} />
                         {v.colorName}
                       </div>
                     </td>
-                  <td>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <input
-                        type="number"
-                        className="adm-input"
-                        style={{ padding: '6px 8px', fontSize: 13, width: 80 }}
-                        min="0"
-                        value={v.stock}
-                        onChange={(e) => handleUpdateStock(v.id, parseInt(e.target.value) || 0)}
-                        disabled={savingId === v.id}
-                      />
-                      {savingId === v.id && <div className="adm-spinner" style={{ width: 14, height: 14 }} />}
-                    </div>
-                  </td>
+                    <td className="adm-td-stock-input">
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <input
+                          type="number"
+                          className="adm-input"
+                          style={{ padding: '6px 8px', fontSize: 13, width: 80 }}
+                          min="0"
+                          value={v.stock}
+                          onChange={(e) => handleUpdateStock(v.id, parseInt(e.target.value) || 0)}
+                          disabled={savingId === v.id}
+                        />
+                        {savingId === v.id && <div className="adm-spinner" style={{ width: 14, height: 14 }} />}
+                      </div>
+                    </td>
                   </tr>
                 );
               })
@@ -128,6 +135,7 @@ export default function AdminStock() {
           </tbody>
         </table>
       </div>
+
     </div>
   );
 }

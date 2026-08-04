@@ -309,6 +309,12 @@
   border-radius: var(--adm-radius);
 }
 
+/* Button label text — hidden on desktop, shown in mobile card actions */
+.adm-btn-label {
+  display: none;
+  font-size: 12px;
+}
+
 /* ── Cards / Stats ── */
 .adm-stats-grid {
   display: grid;
@@ -1131,11 +1137,434 @@ table.adm-table {
   to   { opacity: 1; transform: translateX(0); }
 }
 
-/* ── Responsive ── */
+/* ═══════════════════════════════════════════════════
+   VALIS Admin — Responsive / Mobile
+   ═══════════════════════════════════════════════════ */
+
+/* ── Topbar: hamburger button (hidden on desktop) ── */
+.admin-topbar__hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius);
+  color: var(--adm-text);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.admin-topbar__hamburger:hover {
+  background: var(--adm-surface-2);
+  border-color: var(--adm-border-focus);
+}
+
+.admin-topbar__hamburger svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Title variants (mobile vs desktop) */
+.admin-topbar__title--mobile {
+  display: none;
+}
+
+.admin-topbar__title--desktop {
+  display: inline;
+}
+
+/* User badge name (can be hidden on very small screens) */
+.admin-user-badge__name {
+  display: inline;
+}
+
+/* Sidebar close button (hidden on desktop) */
+.admin-sidebar__close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius);
+  color: var(--adm-text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+.admin-sidebar__close:hover {
+  background: var(--adm-surface-2);
+  color: var(--adm-text);
+}
+
+.admin-sidebar__close svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Sidebar overlay (hidden on desktop) */
+.admin-sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 99;
+  pointer-events: none;
+  transition: background 0.3s ease;
+}
+
+/* ── Mobile breakpoint (≤ 768px) ── */
 @media (max-width: 768px) {
-  .admin-sidebar { transform: translateX(-100%); }
-  .admin-main { margin-left: 0; }
-  .adm-form-grid { grid-template-columns: 1fr; }
-  .adm-form-grid.cols-3 { grid-template-columns: 1fr; }
-  .adm-variant-row { grid-template-columns: 36px 1fr 90px; }
+
+  /* -- Sidebar as drawer -- */
+  .admin-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 200;
+    box-shadow: none;
+  }
+
+  .admin-shell.sidebar-open .admin-sidebar {
+    transform: translateX(0);
+    box-shadow: 4px 0 32px rgba(0, 0, 0, 0.18);
+  }
+
+  /* -- Overlay -- */
+  .admin-sidebar-overlay {
+    display: block;
+  }
+
+  .admin-shell.sidebar-open .admin-sidebar-overlay {
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: all;
+  }
+
+  /* -- Sidebar close button -- */
+  .admin-sidebar__close {
+    display: flex;
+  }
+
+  /* -- Main content full width -- */
+  .admin-main {
+    margin-left: 0;
+  }
+
+  /* -- Topbar: show hamburger, switch title -- */
+  .admin-topbar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .admin-topbar__hamburger {
+    display: flex;
+  }
+
+  .admin-topbar__title--mobile {
+    display: inline;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .admin-topbar__title--desktop {
+    display: none;
+  }
+
+  /* -- Page padding -- */
+  .admin-page {
+    padding: 16px;
+  }
+
+  .admin-page__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .admin-page__header .adm-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .admin-page__title {
+    font-size: 18px;
+  }
+
+  /* -- Stats grid: 2×2 -- */
+  .adm-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .adm-stat-card {
+    padding: 14px;
+    gap: 6px;
+  }
+
+  .adm-stat-card__value {
+    font-size: 26px;
+  }
+
+  /* -- Table toolbar -- */
+  .adm-table-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .adm-search {
+    max-width: 100%;
+  }
+
+  /* -- Forms -- */
+  .adm-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .adm-form-grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-form-section {
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  /* -- Variant rows -- */
+  .adm-variant-row {
+    grid-template-columns: 36px 1fr 90px 70px 36px;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  /* -- User badge: hide name on very small screens -- */
+  .admin-topbar__actions {
+    gap: 8px;
+  }
+
+  .admin-user-badge {
+    padding: 6px 8px;
+  }
+
+  /* -- Dialogs full width -- */
+  .adm-dialog {
+    max-width: calc(100vw - 32px);
+    padding: 20px;
+  }
+
+  /* -- Toast: full width on mobile -- */
+  .adm-toast-container {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+  }
+
+  .adm-toast {
+    min-width: unset;
+    width: 100%;
+  }
+
+  /* ──────────────────────────────────────────────
+     TABLAS → TARJETAS (card layout)
+     Cada <tr> se convierte en una tarjeta
+     Cada <td> usa data-label para el label lateral
+  ────────────────────────────────────────────── */
+
+  /* Ocultar thead */
+  table.adm-table thead {
+    display: none;
+  }
+
+  table.adm-table,
+  table.adm-table tbody,
+  table.adm-table tr,
+  table.adm-table td {
+    display: block;
+    width: 100%;
+  }
+
+  table.adm-table tr {
+    background: var(--adm-surface);
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-lg);
+    margin-bottom: 10px;
+    padding: 12px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 0 10px;
+    align-items: start;
+  }
+
+  table.adm-table tr:hover td {
+    background: transparent;
+  }
+
+  /* Primera celda: imagen — ocupa toda la altura en la columna izquierda */
+  table.adm-table td:first-child {
+    grid-row: 1 / span 4;
+    padding: 0;
+    border-bottom: none;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 2px;
+  }
+
+  table.adm-table td {
+    padding: 3px 0;
+    border-bottom: none;
+    font-size: 13px;
+  }
+
+  /* data-label encabezado para celdas de contenido */
+  table.adm-table td[data-label]::before {
+    content: attr(data-label) ' ';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--adm-text-dim);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* Columna de acciones: span full width */
+  table.adm-table td.adm-td-actions {
+    grid-column: 1 / -1;
+    padding-top: 10px;
+    margin-top: 6px;
+    border-top: 1px solid var(--adm-border);
+  }
+
+  table.adm-table td.adm-td-actions .adm-table__actions {
+    gap: 8px;
+  }
+
+  table.adm-table td.adm-td-actions .adm-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  /* Imagen en cards */
+  .adm-table__img,
+  .adm-table__img-placeholder {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* SKU column: ocultar en muy pequeño */
+  table.adm-table td.adm-td-sku {
+    display: none;
+  }
+
+  /* Variantes col: ocultar en mobile */
+  table.adm-table td.adm-td-variants {
+    display: none;
+  }
+
+  /* Stock table cards */
+  table.adm-table tr.adm-stock-row {
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  table.adm-table tr.adm-stock-row td:first-child {
+    grid-row: 1;
+  }
+
+  table.adm-table tr.adm-stock-row td.adm-td-stock-name {
+    grid-column: 2;
+    padding: 0;
+    border: none;
+  }
+
+  table.adm-table tr.adm-stock-row td.adm-td-stock-input {
+    grid-column: 3;
+    grid-row: 1;
+    padding: 0;
+    border: none;
+  }
+
+  table.adm-table tr.adm-stock-row td.adm-td-stock-sku,
+  table.adm-table tr.adm-stock-row td.adm-td-stock-color {
+    display: none;
+  }
+
+  /* -- Show button labels in mobile action cards -- */
+  table.adm-table td.adm-td-actions .adm-btn-label {
+    display: inline;
+  }
+
+  table.adm-table td.adm-td-actions .adm-btn.adm-btn-icon {
+    padding: 8px 12px;
+    gap: 6px;
+    border-radius: var(--adm-radius);
+  }
+
+  /* -- Hide estado column (shown inline in producto cell) -- */
+  table.adm-table td.adm-td-estado {
+    display: none;
+  }
+
+  /* -- adm-table-wrap: remove border-radius on mobile (cards have their own) -- */
+  .adm-table-wrap {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+  }
+}
+
+/* ── Extra small (≤ 480px) ── */
+@media (max-width: 480px) {
+
+  .admin-topbar {
+    padding: 0 12px;
+  }
+
+  .admin-page {
+    padding: 12px;
+  }
+
+  /* Stats: 2 columnas en muy pequeño */
+  .adm-stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .adm-stat-card__value {
+    font-size: 22px;
+  }
+
+  /* User badge: solo icono */
+  .admin-user-badge__name {
+    display: none;
+  }
+
+  .admin-user-badge {
+    padding: 6px;
+    gap: 0;
+  }
+
+  /* Variant row ultra compacto */
+  .adm-variant-row {
+    grid-template-columns: 36px 1fr 80px 36px;
+  }
+
+  /* Login card padding */
+  .admin-login__card {
+    padding: 24px 20px;
+  }
 }

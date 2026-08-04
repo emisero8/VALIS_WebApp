@@ -144,31 +144,38 @@ export default function AdminProductList() {
                         <div className="adm-table__img-placeholder">📷</div>
                       )}
                     </td>
-                    <td>
+                    <td data-label="Producto">
                       <div className="adm-table__name">{p.name}</div>
                       {p.subtitle && <div className="adm-table__sub">{p.subtitle}</div>}
                       {p.tag && <span className="adm-badge adm-badge-tag" style={{ marginTop: 4 }}>{p.tag}</span>}
+                      {/* Estado visible solo en mobile (dentro del bloque de producto) */}
+                      <span
+                        className={`adm-badge ${p.active ? 'adm-badge-active' : 'adm-badge-inactive'} adm-badge--mobile-only`}
+                        style={{ marginTop: 6, display: 'none' }}
+                      >
+                        {p.active ? '● Activo' : '○ Inactivo'}
+                      </span>
                     </td>
-                    <td>
+                    <td data-label="SKU" className="adm-td-sku">
                       <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 12, color: 'var(--adm-text-muted)' }}>
                         {p.sku}
                       </span>
                     </td>
-                    <td style={{ color: 'var(--adm-text-muted)', fontSize: 13 }}>
+                    <td data-label="Categoría" style={{ color: 'var(--adm-text-muted)', fontSize: 13 }}>
                       {p.category?.name ?? '—'}
                     </td>
-                    <td>
+                    <td data-label="Precio">
                       <span className="adm-table__price">{formatPrice(p.price)}</span>
                     </td>
-                    <td style={{ fontSize: 12, color: 'var(--adm-text-muted)' }}>
+                    <td data-label="Variantes" className="adm-td-variants" style={{ fontSize: 12, color: 'var(--adm-text-muted)' }}>
                       {p.variants?.length ?? 0} variante{p.variants?.length !== 1 ? 's' : ''}
                     </td>
-                    <td>
+                    <td data-label="Estado" className="adm-td-estado">
                       <span className={`adm-badge ${p.active ? 'adm-badge-active' : 'adm-badge-inactive'}`}>
                         {p.active ? '● Activo' : '○ Inactivo'}
                       </span>
                     </td>
-                    <td>
+                    <td className="adm-td-actions">
                       <div className="adm-table__actions">
                         <button
                           className="adm-btn adm-btn-ghost adm-btn-sm adm-btn-icon"
@@ -179,6 +186,7 @@ export default function AdminProductList() {
                             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
                             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                           </svg>
+                          <span className="adm-btn-label">Editar</span>
                         </button>
                         <button
                           className="adm-btn adm-btn-ghost adm-btn-sm adm-btn-icon"
@@ -195,6 +203,7 @@ export default function AdminProductList() {
                               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
                             </svg>
                           )}
+                          <span className="adm-btn-label">{p.active ? 'Desactivar' : 'Activar'}</span>
                         </button>
                         <button
                           className="adm-btn adm-btn-danger adm-btn-sm adm-btn-icon"
@@ -204,6 +213,7 @@ export default function AdminProductList() {
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="15" height="15">
                             <polyline points="3,6 5,6 21,6"/><path d="M19,6l-1,14a2,2,0,0,1-2,2H8a2,2,0,0,1-2-2L5,6"/><path d="M10,11v6"/><path d="M14,11v6"/><path d="M9,6V4a1,1,0,0,1,1-1h4a1,1,0,0,1,1,1v2"/>
                           </svg>
+                          <span className="adm-btn-label">Eliminar</span>
                         </button>
                       </div>
                     </td>
@@ -214,6 +224,7 @@ export default function AdminProductList() {
           )}
         </div>
       </div>
+
 
       {/* Confirm Delete Dialog */}
       {confirmDelete && (

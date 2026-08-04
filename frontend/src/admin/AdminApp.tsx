@@ -1,4 +1,5 @@
-import { Routes, Route, Navigate, NavLink, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Routes, Route, Navigate, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from './store/authStore';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
@@ -13,18 +14,57 @@ function AdminGuard({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+const PAGE_TITLES: Record<string, string> = {
+  '/admin/dashboard': 'Dashboard',
+  '/admin/productos': 'Productos',
+  '/admin/productos/nuevo': 'Nuevo Producto',
+  '/admin/stock': 'Stock',
+};
+
+function getPageTitle(pathname: string): string {
+  if (pathname.match(/\/admin\/productos\/\d+/)) return 'Editar Producto';
+  return PAGE_TITLES[pathname] ?? 'Admin';
+}
+
 function AdminShell({ children }: { children: React.ReactNode }) {
   const { username, logout } = useAuthStore();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  // Cerrar sidebar al navegar
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [location.pathname]);
+
+  // Bloquear scroll del body cuando sidebar está abierta en mobile
+  useEffect(() => {
+    if (sidebarOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [sidebarOpen]);
 
   function handleLogout() {
     logout();
     navigate('/admin/login');
   }
 
+  const pageTitle = getPageTitle(location.pathname);
+
   return (
     <div className="admin-root">
-      <div className="admin-shell">
+      <div className={`admin-shell${sidebarOpen ? ' sidebar-open' : ''}`}>
+
+        {/* Mobile overlay */}
+        <div
+          className="admin-sidebar-overlay"
+          onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
+        />
+
         {/* Sidebar */}
         <aside className="admin-sidebar">
           <div className="admin-sidebar__logo">
@@ -33,6 +73,16 @@ function AdminShell({ children }: { children: React.ReactNode }) {
               <span>VALIS</span>
               <span>Admin Panel</span>
             </div>
+            {/* Botón cerrar (solo mobile) */}
+            <button
+              className="admin-sidebar__close"
+              onClick={() => setSidebarOpen(false)}
+              aria-label="Cerrar menú"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
           </div>
 
           <nav className="admin-sidebar__nav">
@@ -117,14 +167,32 @@ function AdminShell({ children }: { children: React.ReactNode }) {
         {/* Main */}
         <main className="admin-main">
           <div className="admin-topbar">
-            <span className="admin-topbar__title">VALIS Admin</span>
+            {/* Hamburger — solo visible en mobile */}
+            <button
+              className="admin-topbar__hamburger"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Abrir menú"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+              </svg>
+            </button>
+
+            <span className="admin-topbar__title">
+              {/* En desktop muestra "VALIS Admin", en mobile muestra el título de la página */}
+              <span className="admin-topbar__title--desktop">VALIS Admin</span>
+              <span className="admin-topbar__title--mobile">{pageTitle}</span>
+            </span>
+
             <div className="admin-topbar__actions">
               <div className="admin-user-badge">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="13" height="13">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                   <circle cx="12" cy="7" r="4"/>
                 </svg>
-                {username}
+                <span className="admin-user-badge__name">{username}</span>
               </div>
             </div>
           </div>
