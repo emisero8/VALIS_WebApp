@@ -3,6 +3,7 @@ import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 import CartDrawer from './components/CartDrawer/CartDrawer';
 import CartFab from './components/CartFab/CartFab';
+import PageTransition from './components/PageTransition/PageTransition';
 import HomePage from './pages/Home/HomePage';
 import CollectionPage from './pages/Collection/CollectionPage';
 import CartPage from './pages/Cart/CartPage';
@@ -36,17 +37,19 @@ function AppRouter() {
       <CartDrawer />
       {pathname !== '/' && <CartFab />}
       <div className="app-content">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/coleccion" element={<Navigate to="/coleccion/valijas" replace />} />
-          <Route path="/coleccion/:categorySlug" element={<CollectionPage />} />
-          {/* Accesorios y Esenciales redirigen a la colección correspondiente */}
-          <Route path="/accesorios" element={<Navigate to="/coleccion/accesorios" replace />} />
-          <Route path="/esenciales" element={<Navigate to="/coleccion/accesorios" replace />} />
-          <Route path="/carrito" element={<CartPage />} />
-          <Route path="/producto/:id" element={<ProductDetailPage />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <PageTransition>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/coleccion" element={<Navigate to="/coleccion/valijas" replace />} />
+            <Route path="/coleccion/:categorySlug" element={<CollectionPage />} />
+            {/* Accesorios y Esenciales redirigen a la colección correspondiente */}
+            <Route path="/accesorios" element={<Navigate to="/coleccion/accesorios" replace />} />
+            <Route path="/esenciales" element={<Navigate to="/coleccion/accesorios" replace />} />
+            <Route path="/carrito" element={<CartPage />} />
+            <Route path="/producto/:id" element={<ProductDetailPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </PageTransition>
       </div>
       <Footer />
     </div>

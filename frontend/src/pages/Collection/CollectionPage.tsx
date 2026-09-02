@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Briefcase, Backpack, ShoppingBag, Package, User, Headphones, Phone } from 'lucide-react';
 import { productsApi } from '../../api/productsApi';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
 import type { Product } from '../../types';
 
 import './CollectionPage.css';
@@ -23,6 +24,7 @@ export default function CollectionPage() {
   const [loading, setLoading] = useState(true);
   const { categorySlug } = useParams<{ categorySlug: string }>();
   const location = useLocation();
+  const revealRef = useScrollReveal<HTMLDivElement>();
 
   useEffect(() => {
     setLoading(true);
@@ -37,7 +39,7 @@ export default function CollectionPage() {
   }, [categorySlug]);
 
   return (
-    <div className="catalog-layout">
+    <div className="catalog-layout" ref={revealRef}>
       {/* Sidebar */}
       <aside className="catalog-sidebar">
         <div className="catalog-sidebar__section">
@@ -82,14 +84,14 @@ export default function CollectionPage() {
       {/* Main Content */}
       <main className="catalog-main">
         <div className="catalog-header">
-          <span className="text-label" style={{ color: 'var(--color-secondary)' }}>VALIS TRAVEL & BAGS</span>
-          <h1 className="text-headline-lg catalog-header__title">
+          <span className="text-label reveal stagger-1" style={{ color: 'var(--color-secondary)' }}>VALIS TRAVEL & BAGS</span>
+          <h1 className="text-headline-lg catalog-header__title reveal stagger-2">
             {categorySlug === 'mochilas' ? (<>MOCHILAS</>) :
               categorySlug === 'bolsos' ? (<>BOLSOS</>) :
                 categorySlug === 'accesorios' ? (<>ACCESORIOS</>) :
                   (<>VALIJAS<span style={{ display: 'block', fontSize: '0.6em', fontWeight: 400, opacity: 0.8, letterSpacing: '0.05em', marginTop: '-0.2em' }}>COLECCIÓN PRINCIPAL</span></>)}
           </h1>
-          <p className="text-body-sm catalog-header__subtitle">
+          <p className="text-body-sm catalog-header__subtitle reveal stagger-3">
             {categorySlug === 'mochilas'
               ? 'Funcionalidad táctica para cada trayecto. Materiales premium.'
               : categorySlug === 'bolsos'
@@ -106,8 +108,8 @@ export default function CollectionPage() {
           </div>
         ) : (
           <div className="product-grid">
-            {products.map(product => (
-              <ProductCardItem key={product.id} product={product} />
+            {products.map((product, idx) => (
+              <ProductCardItem key={product.id} product={product} index={idx} />
             ))}
           </div>
         )}
@@ -124,7 +126,7 @@ const formatPrice = (price: number) =>
   new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(price);
 
 // ── Product Card with image carousel ─────────────────────────
-function ProductCardItem({ product }: { product: Product }) {
+function ProductCardItem({ product, index = 0 }: { product: Product; index?: number }) {
   const images = product.images ? product.images.map(img => img.url) : [];
   const [imgIdx, setImgIdx] = useState(0);
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(
@@ -143,7 +145,10 @@ function ProductCardItem({ product }: { product: Product }) {
   const showCarouselNav = images.length > 1 && !selectedVariant?.image?.url;
 
   return (
-    <article className="product-card">
+    <article
+      className="product-card reveal--scale"
+      style={{ transitionDelay: `${index * 0.07}s` }}
+    >
       <div className="product-card__img-wrap">
         {product.tag && <span className="tag product-card__tag">{product.tag}</span>}
         <Link to={`/producto/${product.id}`}>

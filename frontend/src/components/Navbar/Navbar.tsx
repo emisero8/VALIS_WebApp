@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useCartStore } from '../../store/cartStore';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Briefcase, Backpack, ShoppingBag, Package, User, Headphones, Phone } from 'lucide-react';
 import './Navbar.css';
 
@@ -8,7 +8,15 @@ export default function Navbar() {
   const totalItems = useCartStore(s => s.items.reduce((acc, i) => acc + i.quantity, 0));
   const openCart = useCartStore(s => s.openCart);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const navLinks = [
     { label: 'Valijas',    path: '/coleccion/valijas',    icon: <Briefcase   size={14} strokeWidth={1.5} /> },
@@ -24,7 +32,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="navbar">
+      <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
         {/* Desktop left nav */}
         <div className="navbar__left">
           <Link

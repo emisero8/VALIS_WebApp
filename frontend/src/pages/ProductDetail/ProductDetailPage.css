@@ -27,6 +27,10 @@
   flex-shrink: 0;
 }
 
+.product-detail__breadcrumb a {
+  transition: color var(--duration-normal) var(--ease-out-expo);
+}
+
 .product-detail__breadcrumb a:hover {
   color: var(--color-primary);
 }
@@ -40,12 +44,13 @@
   padding: 0;
   margin-right: 8px;
   color: var(--color-secondary);
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform var(--duration-normal) var(--ease-spring);
   position: relative; /* For tooltip */
 }
 
 .product-detail__back-btn:hover {
   color: var(--color-primary);
+  transform: translateX(-3px);
 }
 
 /* Custom Tooltip */
@@ -128,14 +133,18 @@
   width: 72px;
   aspect-ratio: 1;
   overflow: hidden;
-  opacity: 0.5;
-  transition: opacity 0.15s;
+  opacity: 0.4;
+  transition: opacity var(--duration-normal) var(--ease-out-expo), transform var(--duration-normal) var(--ease-out-expo);
   flex-shrink: 0;
 }
 
 .product-detail__thumb.active,
 .product-detail__thumb:hover {
   opacity: 1;
+}
+
+.product-detail__thumb.active {
+  box-shadow: inset 0 0 0 2px var(--color-primary);
 }
 
 .product-detail__thumb img {
@@ -159,7 +168,11 @@
   object-position: center;
   background: #ffffff;
   filter: grayscale(5%);
-  transition: transform 0.6s ease;
+  transition: transform 0.8s var(--ease-out-expo), filter 0.6s var(--ease-out-expo);
+}
+
+.product-detail__img-wrap:hover img {
+  filter: grayscale(0%);
 }
 
 .product-detail__tag {
@@ -187,11 +200,13 @@
   line-height: 1;
   padding: 4px 10px;
   background: rgba(0,0,0,0.35);
-  transition: background 0.15s;
+  transition: background var(--duration-fast), transform var(--duration-normal) var(--ease-spring);
+  border-radius: var(--radius-default);
 }
 
 .product-detail__arrow:hover {
   background: rgba(0,0,0,0.6);
+  transform: translateY(-50%) scale(1.1);
 }
 
 .product-detail__arrow--prev { left: var(--space-sm); }

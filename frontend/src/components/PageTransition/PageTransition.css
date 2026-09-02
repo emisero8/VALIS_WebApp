@@ -1,0 +1,17 @@
+/* ── Page Transition ── */
+.page-transition {
+  transition:
+    opacity 0.35s var(--ease-out-expo),
+    transform 0.35s var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.page-transition--enter {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-transition--exit {
+  opacity: 0;
+  transform: translateY(12px);
+}

@@ -26,6 +26,11 @@
   letter-spacing: -0.02em;
   color: var(--color-primary);
   text-transform: uppercase;
+  transition: opacity var(--duration-normal);
+}
+
+.footer__logo:hover {
+  opacity: 0.7;
 }
 
 .footer__copy {
@@ -47,11 +52,13 @@
   text-transform: uppercase;
   color: var(--color-secondary);
   text-decoration: underline;
-  transition: color 0.15s;
+  text-underline-offset: 4px;
+  transition: color var(--duration-normal) var(--ease-out-expo), text-underline-offset var(--duration-normal);
 }
 
 .footer__link:hover {
   color: var(--color-primary);
+  text-underline-offset: 6px;
 }
 
 @media (max-width: 640px) {

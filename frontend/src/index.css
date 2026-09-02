@@ -69,6 +69,20 @@
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
+
+  /* ── Animation Tokens ── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --duration-fast: 0.15s;
+  --duration-normal: 0.3s;
+  --duration-slow: 0.5s;
+  --duration-page: 0.45s;
+
+  --transition-smooth: all 0.3s var(--ease-out-expo);
+  --transition-bounce: all 0.4s var(--ease-spring);
 }
 
 /* ── Reset ── */
@@ -194,20 +208,43 @@ button {
   padding: 14px 28px;
   border-radius: var(--radius-default);
   border: 2px solid var(--color-primary);
-  transition: background 0.15s ease, color 0.15s ease, transform 0.2s ease;
+  transition:
+    background var(--duration-normal) var(--ease-out-expo),
+    color var(--duration-normal) var(--ease-out-expo),
+    border-color var(--duration-normal) var(--ease-out-expo),
+    transform var(--duration-normal) var(--ease-spring),
+    box-shadow var(--duration-normal) var(--ease-out-expo);
   white-space: nowrap;
   min-width: 0;
-  display: inline-flex;
   will-change: transform;
   backface-visibility: hidden;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%), rgba(255,255,255,0.25) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.btn:active::after {
+  opacity: 1;
+  transition: opacity 0.05s;
 }
 
 .btn:hover {
-  transform: scale(1.05);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 4px 16px rgba(103, 136, 50, 0.2);
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
 }
 
 .btn-primary {
@@ -218,6 +255,7 @@ button {
 .btn-primary:hover {
   background: var(--color-primary-dark);
   border-color: var(--color-primary-dark);
+  box-shadow: 0 6px 20px rgba(70, 101, 17, 0.3);
 }
 
 .btn-secondary {
@@ -239,6 +277,11 @@ button {
   text-decoration: underline;
   color: var(--color-primary);
   background: transparent;
+  transition: color var(--duration-normal) var(--ease-out-expo), letter-spacing var(--duration-normal) var(--ease-out-expo);
+}
+
+.btn-ghost:hover {
+  letter-spacing: 0.18em;
 }
 
 .btn-sm {
@@ -287,11 +330,16 @@ button {
   background: var(--color-surface);
   border: 1px solid var(--color-outline-subtle);
   border-radius: var(--radius-lg);
-  transition: border-color 0.15s ease;
+  transition:
+    border-color var(--duration-normal) var(--ease-out-expo),
+    box-shadow var(--duration-slow) var(--ease-out-expo),
+    transform var(--duration-normal) var(--ease-out-expo);
 }
 
 .product-card:hover {
   border-color: rgba(103, 136, 50, 0.35);
+  box-shadow: 0 8px 32px rgba(103, 136, 50, 0.12);
+  transform: translateY(-3px);
 }
 
 .product-card__image-wrap {
@@ -305,12 +353,13 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform 0.8s var(--ease-out-expo), filter 0.6s var(--ease-out-expo);
   filter: grayscale(5%);
 }
 
 .product-card:hover .product-card__image-wrap img {
-  transform: scale(1.04);
+  transform: scale(1.05);
+  filter: grayscale(0%);
 }
 
 .product-card__body {
@@ -388,6 +437,7 @@ button {
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--color-primary);
+  border-radius: var(--radius-default);
 }
 
 .qty-control button {
@@ -399,11 +449,18 @@ button {
   font-family: var(--font-mono);
   font-size: 16px;
   font-weight: 500;
-  transition: background 0.12s;
+  transition: background var(--duration-fast) var(--ease-smooth), color var(--duration-fast);
+  border-radius: var(--radius-default);
 }
 
 .qty-control button:hover {
   background: var(--color-surface-high);
+  color: var(--color-primary);
+}
+
+.qty-control button:active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .qty-control span {
@@ -429,7 +486,7 @@ button {
   width: 100%;
   outline: none;
   border-radius: 0;
-  transition: border-bottom-width 0.15s;
+  transition: border-bottom-width var(--duration-fast), border-color var(--duration-normal);
 }
 
 .input-field:focus {
@@ -448,17 +505,34 @@ button {
 
 ::-webkit-scrollbar-thumb {
   background: var(--color-surface-dim);
+  border-radius: 2px;
 }
 
-/* ── Animations ── */
+/* ── Keyframe Animations ── */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -473,12 +547,132 @@ button {
   }
 }
 
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutToRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlayFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
 .animate-fadeInUp {
-  animation: fadeInUp 0.4s ease forwards;
+  animation: fadeInUp 0.5s var(--ease-out-expo) forwards;
 }
 
 .animate-slideInRight {
-  animation: slideInRight 0.35s ease forwards;
+  animation: slideInRight 0.4s var(--ease-out-expo) forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s var(--ease-out-expo) forwards;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.4s var(--ease-out-expo) forwards;
+}
+
+/* ── Scroll Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for sequential reveals */
+.stagger-1 { transition-delay: 0.05s; }
+.stagger-2 { transition-delay: 0.1s; }
+.stagger-3 { transition-delay: 0.15s; }
+.stagger-4 { transition-delay: 0.2s; }
+.stagger-5 { transition-delay: 0.25s; }
+.stagger-6 { transition-delay: 0.3s; }
+.stagger-7 { transition-delay: 0.35s; }
+.stagger-8 { transition-delay: 0.4s; }
+
+/* Reveal variants */
+.reveal--scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.reveal--scale.reveal--visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.reveal--left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.reveal--left.reveal--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal--right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.reveal--right.reveal--visible {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* ── Color Swatches ── */
@@ -487,7 +681,9 @@ button {
   height: 20px;
   border: 1px solid var(--color-outline-subtle);
   cursor: pointer;
-  transition: outline-offset 0.1s;
+  transition:
+    outline-offset var(--duration-normal) var(--ease-spring),
+    transform var(--duration-normal) var(--ease-spring);
   border-radius: var(--radius-default);
 }
 
@@ -495,6 +691,7 @@ button {
 .color-swatch:hover {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+  transform: scale(1.1);
 }
 
 /* ── Accent Highlights ── */

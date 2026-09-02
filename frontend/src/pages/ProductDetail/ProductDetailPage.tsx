@@ -158,11 +158,13 @@ export default function ProductDetailPage() {
           </div>
 
           {product.description && (
-            <p className="text-body-md product-detail__desc">{product.description}</p>
+            <p className="text-body-md product-detail__desc animate-fadeInUp" style={{ opacity: 0, animationDelay: '0.1s' }}>
+              {product.description}
+            </p>
           )}
 
           {/* Specs */}
-          <div className="product-detail__specs">
+          <div className="product-detail__specs animate-fadeInUp" style={{ opacity: 0, animationDelay: '0.2s' }}>
             <span className="text-label product-detail__specs-label">ESPECIFICACIONES TÉCNICAS</span>
             <div className="product-detail__spec-table">
               {product.material   && <div className="spec-row"><span className="spec-key">Material</span><span className="spec-value">{product.material}</span></div>}
@@ -173,9 +175,8 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* Color Variants */}
           {product.variants && product.variants.length > 0 && (
-            <div className="product-detail__variants">
+            <div className="product-detail__variants animate-fadeInUp" style={{ opacity: 0, animationDelay: '0.3s' }}>
               <span className="text-label">
                 COLOR: {selectedVariant?.colorName ?? 'SELECCIONAR'}
               </span>
@@ -194,7 +195,7 @@ export default function ProductDetailPage() {
           )}
 
           {/* CTA */}
-          <div className="product-detail__cta">
+          <div className="product-detail__cta animate-fadeInUp" style={{ opacity: 0, animationDelay: '0.4s' }}>
             <button
               id={`add-detail-${product.id}`}
               className="btn btn-primary btn-lg btn-full"

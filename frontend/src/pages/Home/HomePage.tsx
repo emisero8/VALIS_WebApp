@@ -1,21 +1,24 @@
 import { Link } from 'react-router-dom';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
 import './HomePage.css';
 
 export default function HomePage() {
+  const revealRef = useScrollReveal<HTMLElement>();
+
   return (
-    <main className="home">
+    <main className="home" ref={revealRef}>
       {/* ── Hero ── */}
       <section className="hero">
         <div className="hero__content">
-          <span className="tag hero__collection-tag">Colección 01</span>
-          <h1 className="text-display hero__title">
+          <span className="tag hero__collection-tag reveal stagger-1">Colección 01</span>
+          <h1 className="text-display hero__title reveal stagger-2">
             EQUIPAMIENTO<br />ARQUITECTÓNICO
           </h1>
-          <p className="text-body-md hero__desc">
+          <p className="text-body-md hero__desc reveal stagger-3">
             Diseñado para el nómada urbano. Ingeniería de precisión, materiales de vanguardia
             y una estética purista que desafía la convención.
           </p>
-          <div className="hero__ctas">
+          <div className="hero__ctas reveal stagger-4">
             <Link to="/coleccion" id="hero-explore" className="btn btn-primary btn-lg">
               EXPLORAR COLECCIÓN →
             </Link>
@@ -38,7 +41,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="hero__visual">
+        <div className="hero__visual reveal--scale">
           <img
             /*src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200&q=90"*/
             src="https://res.cloudinary.com/yjqwmbaq/image/upload/v1785341530/StockCake-Aventura_con_tarjeta_de_embarque-424496-standard_ksb7bd.jpg"
@@ -54,16 +57,16 @@ export default function HomePage() {
       {/* ── Manifesto ── */}
       <section className="manifesto">
         <div className="manifesto__text">
-          <h2 className="text-headline-lg manifesto__title">
+          <h2 className="text-headline-lg manifesto__title reveal--left">
             ELEGANCIA DISRUPTIVA<br />EN MOVIMIENTO
           </h2>
-          <a href="/manifiesto" className="btn-ghost">
+          <a href="/manifiesto" className="btn-ghost reveal--left stagger-2">
             CONOCENOS MEJOR →
           </a>
         </div>
 
         <div className="manifesto__gallery">
-          <div className="manifesto__img-wrap">
+          <div className="manifesto__img-wrap reveal--scale stagger-1">
             <span className="tag manifesto__img-label">VALIS 0-1</span>
             <img
               /*src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800&q=80"*/
@@ -72,7 +75,7 @@ export default function HomePage() {
               className="manifesto__img"
             />
           </div>
-          <div className="manifesto__img-wrap manifesto__img-wrap--offset">
+          <div className="manifesto__img-wrap manifesto__img-wrap--offset reveal--scale stagger-3">
             <span className="tag manifesto__img-label">VALIS 0-2</span>
             <img
               /*src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80"*/
@@ -86,7 +89,7 @@ export default function HomePage() {
 
       {/* ── Collections Grid ── */}
       <section className="home-collections">
-        <div className="home-collection-card">
+        <div className="home-collection-card reveal--scale stagger-1">
           <div className="home-collection-card__img-wrap">
             <img
               /*src="https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?w=900&q=80"*/
@@ -106,7 +109,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="home-collection-card">
+        <div className="home-collection-card reveal--scale stagger-3">
           <div className="home-collection-card__img-wrap">
             <img
               /*src="https://images.unsplash.com/photo-1643208589889-0735ad7218f0?w=900&q=80"*/

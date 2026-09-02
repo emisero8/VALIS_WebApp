@@ -23,7 +23,7 @@ export default function CartDrawer() {
   return (
     <>
       <div className="cart-overlay" onClick={closeCart} />
-      <aside className="cart-drawer animate-slideInRight">
+      <aside className="cart-drawer">
         {/* Header */}
         <div className="cart-drawer__header">
           <div>
@@ -47,10 +47,11 @@ export default function CartDrawer() {
               <p className="text-label">Tu carrito está vacío</p>
             </div>
           ) : (
-            items.map(item => (
+            items.map((item, index) => (
               <div
                 key={`${item.product.id}-${item.variant?.id ?? 'default'}`}
                 className="cart-item"
+                style={{ animationDelay: `${index * 0.06}s` }}
               >
                 {/* Image */}
                 <div className="cart-item__img">
