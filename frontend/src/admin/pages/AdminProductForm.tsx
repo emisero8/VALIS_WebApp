@@ -6,12 +6,14 @@ import {
   uploadImage, addVariant, updateVariant, deleteVariant,
 } from '../api/adminApi';
 
-const CATEGORIES = [
-  { id: 1, name: 'Valijas' },
-  { id: 2, name: 'Bolsos' },
-  { id: 3, name: 'Mochilas' },
-  { id: 4, name: 'Accesorios' },
-];
+const API_BASE = import.meta.env.VITE_API_URL
+  ? import.meta.env.VITE_API_URL
+  : 'http://localhost:8080/api';
+
+interface Category {
+  id: number;
+  name: string;
+}
 
 interface Variant {
   id?: number;
@@ -33,6 +35,7 @@ export default function AdminProductForm() {
   const [loading, setLoading] = useState(isEdit);
   const [saving, setSaving] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
 
   // Form fields
   const [sku, setSku] = useState('');
@@ -59,6 +62,13 @@ export default function AdminProductForm() {
     setToasts(t => [...t, { id, msg, type }]);
     setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 3500);
   }
+
+  useEffect(() => {
+    fetch(`${API_BASE}/v1/categories`)
+      .then(r => r.json())
+      .then((data: Category[]) => setCategories(data))
+      .catch(() => addToast('Error al cargar categorías', 'error'));
+  }, []);
 
   useEffect(() => {
     if (!isEdit) return;
@@ -249,7 +259,7 @@ export default function AdminProductForm() {
                 <label className="adm-label required">Categoría</label>
                 <select id="field-category" className="adm-select" value={categoryId} onChange={e => setCategoryId(e.target.value ? Number(e.target.value) : '')} required>
                   <option value="" disabled>Seleccione una categoría</option>
-                  {CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                  {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
               </div>
               <div className="adm-field">
